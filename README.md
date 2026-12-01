@@ -1,6 +1,6 @@
 # Magang DIKP
 
-PWA untuk memantau tugas dan absensi anak magang tim DIKP. Laravel 13 + MySQL. Domain: `magang.kobennews.id`.
+PWA untuk memantau tugas dan absensi anak magang tim DIKP. Laravel 12 + MySQL. Domain: `magang.kobennews.id`.
 
 ## Peran
 - **admin**: semua anak magang, Pengaturan (koordinat, radius, jam kerja), kelola akun dan pembagian mentor.
