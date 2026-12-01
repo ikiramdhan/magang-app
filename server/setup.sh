@@ -3,6 +3,9 @@
 set -e
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$APP"
+# docroot subdomain: public_html/magang -> magang-app/public (app tetap di luar public_html)
+LINK="$HOME/domains/kobennews.id/public_html/magang"
+[ -L "$LINK" ] || { [ -d "$LINK" ] && rmdir "$LINK"; ln -s "$APP/public" "$LINK"; }
 mkdir -p "$HOME/bin"; ln -sf /opt/alt/php83/usr/bin/php "$HOME/bin/php"
 export PATH="$HOME/bin:$PATH"
 if ! command -v composer >/dev/null; then
