@@ -1,0 +1,22 @@
+@extends('layouts.base')
+@section('body')
+@php
+ $u = auth()->user();
+ $reviewCount = \App\Models\Task::whereIn('assigned_to', $u->visibleInterns()->pluck('users.id'))->where('status','review')->count();
+ $menu = [['/panel','Dashboard','dashboard'],['/panel/tugas','Tugas','tugas'],['/panel/absensi','Absensi','absensi'],['/panel/magang','Anak magang','magang'],['/panel/review','Review','review'],['/panel/logbook','Logbook dan rekap','logbook']];
+ if ($u->isAdmin()) { $menu[] = ['/panel/pengaturan','Pengaturan','pengaturan']; $menu[] = ['/panel/akun','Akun','akun']; }
+@endphp
+<div class="shell">
+ <nav class="side noprint">
+  <div class="brand">Magang DIKP</div>
+  @foreach($menu as [$href,$label,$key])
+   <a href="{{ $href }}" class="{{ ($active ?? '') === $key ? 'on' : '' }}">{{ $label }}@if($key==='review' && $reviewCount)<span class="badge">{{ $reviewCount }}</span>@endif</a>
+  @endforeach
+  <form method="post" action="/keluar" style="margin-top:auto">@csrf<button class="btn" style="width:100%">Keluar ({{ $u->name }})</button></form>
+ </nav>
+ <main class="main">
+  <x-flash/>
+  @yield('content')
+ </main>
+</div>
+@endsection
