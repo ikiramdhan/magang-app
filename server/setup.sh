@@ -18,6 +18,6 @@ setenv DB_HOST 127.0.0.1; setenv DB_PORT 3306; setenv DB_DATABASE "$1"; setenv D
 composer install --no-dev --optimize-autoloader --no-interaction
 grep -q '^APP_KEY=base64' .env || php artisan key:generate --force
 php artisan migrate --force --seed
-php artisan storage:link 2>/dev/null || true
+[ -e public/storage ] || ln -s ../storage/app/public public/storage
 php artisan optimize
 echo "Setup selesai."
