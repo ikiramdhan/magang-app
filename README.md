@@ -22,7 +22,7 @@ GPS dan kamera hanya jalan di HTTPS (atau localhost).
 
 ## Deploy Hostinger
 1. Arahkan subdomain `magang.kobennews.id` ke folder `public/` (document root).
-2. `git pull`, `composer install --no-dev -o`, `php artisan migrate --force`, `php artisan storage:link`, `php artisan config:cache`.
+2. Tiap update: `git pull && bash deploy.sh`
 3. Cron (tiap menit) agar alpa otomatis jalan:
    `* * * * * cd /path/ke/magang-app && php artisan schedule:run >> /dev/null 2>&1`
 
