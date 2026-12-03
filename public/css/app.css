@@ -168,7 +168,6 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:860px){
  .card{padding:var(--s4);border-radius:20px}.kv{grid-template-columns:64px 1fr}td{padding:12px var(--s2)}
 }
-}
 /* panel di HP: bar atas + tab bawah + lembar Lainnya */
 .topbar,.tabbar,.sheet{display:none}
 @media(max-width:860px){
