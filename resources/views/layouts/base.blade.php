@@ -38,6 +38,15 @@
  <button type="button" class="btn p s" id="pwago">Pasang</button>
  <button type="button" class="pwax" id="pwax" aria-label="Tutup">&times;</button>
 </aside>
+<script>
+(()=>{const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(!st)return;
+ document.documentElement.classList.add('app');
+ document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
+ ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+ let l=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-l<300)e.preventDefault();l=n},{passive:false});
+})();
+</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}</script>
 <script>
 document.addEventListener('submit',e=>{const b=e.target.querySelector('button:not([type=button])');if(b&&!e.defaultPrevented){setTimeout(()=>{b.disabled=true;b.classList.add('loading')},0)}});
