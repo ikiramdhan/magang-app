@@ -168,8 +168,9 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
 @media(max-width:860px){
  .side{position:sticky;top:0;z-index:30;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;gap:var(--s2);padding:var(--s2) var(--s3);background:rgb(255 255 255/.9)}
  .side::-webkit-scrollbar{display:none}
- .side a{scroll-snap-align:center;min-height:40px;padding:0 var(--s3);font-size:14px}.side .outform{display:none}
+ .side a{scroll-snap-align:center;min-height:40px;padding:0 var(--s3);font-size:14px}
  .card{padding:var(--s4);border-radius:20px}
  .kv{grid-template-columns:64px 1fr}
  td{padding:12px var(--s2)}
 }
+@media(max-width:860px){.side .outform .btn{min-height:40px;padding:0 var(--s3);font-size:14px;white-space:nowrap}}
