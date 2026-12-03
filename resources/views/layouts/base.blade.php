@@ -60,7 +60,10 @@ document.querySelectorAll('select').forEach(sel=>{
 <script>
 (()=>{
  const box=document.getElementById('pwa'),txt=document.getElementById('pwatext'),go=document.getElementById('pwago');
- const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const I='pwa-in';
+ const flag=v=>{try{v?localStorage.setItem(I,'1'):0;return localStorage.getItem(I)==='1'}catch(e){return false}};
+ const standalone=()=>{const s=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(s)flag(true);return s||flag(false)};
+ const mine=!!document.querySelector('.nav');
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let ev=null;const K='pwa-x';
  const snoozed=()=>{try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}};
@@ -71,12 +74,12 @@ document.querySelectorAll('select').forEach(sel=>{
   if(ev){ev.prompt();const r=await ev.userChoice;ev=null;hideBanner(r.outcome!=='accepted');setBtns()}
   else if(ios)iosHelp();
  };
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;setBtns();if(!standalone()&&!snoozed())box.hidden=false});
- addEventListener('appinstalled',()=>{ev=null;hideBanner(false);setBtns()});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;setBtns();if(mine&&!standalone()&&!snoozed())box.hidden=false});
+ addEventListener('appinstalled',()=>{flag(true);ev=null;hideBanner(false);setBtns()});
  go.onclick=install;document.getElementById('pwax').onclick=()=>hideBanner(true);
  document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){if(ev||ios)install();else alert('Buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.')}});
- if(ios&&!standalone()&&!snoozed()){txt.textContent='Pasang di layar utama supaya buka lebih cepat.';box.hidden=false}
- setBtns();
+ if(mine&&ios&&!standalone()&&!snoozed()){txt.textContent='Pasang di layar utama supaya buka lebih cepat.';box.hidden=false}
+ standalone();setBtns();
 })();
 </script>
 @stack('scripts')
