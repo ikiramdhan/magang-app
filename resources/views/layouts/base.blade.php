@@ -25,7 +25,7 @@
   <ol id="andi" hidden>
    <li><span class="n">1</span><span>Ketuk menu <b>&#8942;</b> (tiga titik) di pojok kanan atas Chrome</span></li>
    <li><span class="n">2</span><span>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b></span></li>
-   <li><span class="n">3</span><span>Ketuk <b>Instal</b> atau <b>Tambahkan</b></span></li>
+   <li><span class="n">3</span><span>Ketuk <b>Instal</b> atau <b>Tambahkan</b>. Kalau pilihan itu tidak ada, aplikasi mungkin sudah terpasang: cari ikon <b>Magang DIKP</b> di layar utama atau daftar aplikasi.</span></li>
   </ol>
   <button type="button" class="btn p big" id="iosgx">Mengerti</button>
  </div>
@@ -97,6 +97,7 @@ document.querySelectorAll('select').forEach(sel=>{
  document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){install()}});
  if(mine&&ios&&!standalone()&&!snoozed()){txt.textContent='Pasang di layar utama supaya buka lebih cepat.';box.hidden=false}
  standalone();setBtns();
+ if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a.length){flag(true);hideBanner(false);setBtns()}}).catch(()=>{});
 })();
 </script>
 @stack('scripts')
