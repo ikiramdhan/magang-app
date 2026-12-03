@@ -199,3 +199,4 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
  .rt td .row{justify-content:flex-end}.rt td:first-child .row{justify-content:flex-start}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--s4)*-1);padding:2px var(--s4);scrollbar-width:none;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}.chip{flex:none;white-space:nowrap;scroll-snap-align:start}
 }
+@media(max-width:860px){.rt td:first-child .muted{font-weight:500}}
