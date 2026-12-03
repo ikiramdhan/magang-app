@@ -2,7 +2,7 @@
 @section('title','Tugas - Magang DIKP')
 @section('content')
 <div><h1>Tugas</h1><div class="muted">Tugas dari mentor dan tugas mandiri anak magang</div></div>
-<div class="chips">
+<div class="chips scrollx">
  <a class="chip {{ !$filter ? 'on' : '' }}" href="/panel/tugas">Semua {{ $total }}</a>
  @foreach(\App\Models\Task::STATUS as $k => $l)<a class="chip {{ $filter === $k ? 'on' : '' }}" href="/panel/tugas?status={{ $k }}">{{ $l }} {{ $counts[$k] ?? 0 }}</a>@endforeach
 </div>
@@ -22,7 +22,7 @@
   <label class="f">Judul<input name="title" required maxlength="150" value="{{ old('title') }}"></label>
   <label class="f">Deskripsi<textarea name="description" rows="3">{{ old('description') }}</textarea></label>
   <div class="lbl">Untuk
-   <div class="chips" style="margin-top:6px">@foreach($interns as $i)<label class="chip row" style="gap:6px"><input type="checkbox" name="assigned[]" value="{{ $i->id }}"> {{ $i->name }}</label>@endforeach</div></div>
+   <div class="chips" style="margin-top:8px">@foreach($interns as $i)<label class="pick"><input type="checkbox" name="assigned[]" value="{{ $i->id }}"><span>{{ $i->name }}</span></label>@endforeach</div></div>
   <div class="row"><label class="f grow">Tanggal<input type="date" name="task_date" value="{{ today()->toDateString() }}" required></label><label class="f grow">Tenggat<input type="date" name="due_date"></label></div>
   <label class="f">Prioritas<select name="priority"><option value="rendah">Rendah</option><option value="sedang" selected>Sedang</option><option value="tinggi">Tinggi</option></select></label>
   <label class="f">Lampiran<input type="file" name="files[]" multiple></label>

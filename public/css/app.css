@@ -197,6 +197,12 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
  .rt td:first-child{display:block;text-align:left;font-weight:700;padding-bottom:var(--s2)}.rt td:first-child::before{display:none}
  .rt td[data-l=""]{justify-content:flex-end}.rt td[data-l=""]::before{display:none}
  .rt td .row{justify-content:flex-end}.rt td:first-child .row{justify-content:flex-start}
- .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--s4)*-1);padding:2px var(--s4);scrollbar-width:none;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}.chip{flex:none;white-space:nowrap;scroll-snap-align:start}
+ .chips.scrollx{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--s4)*-1);padding:2px var(--s4);scrollbar-width:none;scroll-snap-type:x proximity}.chips.scrollx::-webkit-scrollbar{display:none}.scrollx .chip{flex:none;white-space:nowrap;scroll-snap-align:start}
 }
 @media(max-width:860px){.rt td:first-child .muted{font-weight:500}}
+
+/* input berkas */
+input[type=file]{padding:8px;border:1.5px dashed var(--primary-line);background:rgb(234 241 255/.55);cursor:pointer;font:500 14px var(--font);color:var(--muted);min-height:56px}
+input[type=file]:hover{border-color:var(--primary);background:var(--primary-tint)}
+input[type=file]::file-selector-button{margin-right:var(--s3);min-height:38px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--grad-btn);color:#fff;font:600 14px var(--font);cursor:pointer;box-shadow:0 6px 14px rgb(37 99 235/.25)}
+.pick span{max-width:100%}
