@@ -21,7 +21,7 @@ class MagangController extends Controller
             ->orderByRaw("FIELD(status,'revisi','dikerjakan','belum','review','selesai')")
             ->get();
         return view('magang.home', [
-            'att' => $today, 'tasks' => $tasks, 'cfg' => Config::all(), 'ready' => Config::officeReady(),
+            'att' => $today, 'tasks' => $tasks, 'notifs' => \App\Models\Notif::where('user_id', $u->id)->whereNull('read_at')->latest('id')->limit(5)->get(), 'cfg' => Config::all(), 'ready' => Config::officeReady(),
             'count' => [
                 'selesai' => $tasks->where('status', 'selesai')->count(),
                 'dikerjakan' => $tasks->whereIn('status', ['dikerjakan', 'belum', 'revisi'])->count(),
@@ -165,5 +165,44 @@ class MagangController extends Controller
         $path = $type === 'pulang' ? $attendance->out_selfie : $attendance->in_selfie;
         abort_unless($path && Storage::disk('local')->exists($path), 404);
         return Storage::disk('local')->response($path);
+    }
+
+    /* ---- Pemberitahuan ---- */
+
+    public function notifTerbaru()
+    {
+        $n = \App\Models\Notif::where('user_id', auth()->id())->whereNull('read_at')->latest('id')->first();
+        return response()->json($n ? ['id' => $n->id, 'title' => $n->title, 'body' => $n->body, 'url' => '/magang/notif/'.$n->id.'/buka'] : null)
+            ->header('Cache-Control', 'no-store');
+    }
+
+    public function notifBuka(\App\Models\Notif $notif)
+    {
+        abort_unless($notif->user_id === auth()->id(), 403);
+        $notif->update(['read_at' => $notif->read_at ?? now()]);
+        return redirect($notif->url);
+    }
+
+    public function notifBacaSemua()
+    {
+        \App\Models\Notif::where('user_id', auth()->id())->whereNull('read_at')->update(['read_at' => now()]);
+        return back();
+    }
+
+    public function pushDaftar(Request $r)
+    {
+        $d = $r->validate(['endpoint' => 'required|url|max:1000']);
+        \Illuminate\Support\Facades\DB::table('push_subscriptions')->updateOrInsert(
+            ['endpoint_hash' => hash('sha256', $d['endpoint'])],
+            ['user_id' => auth()->id(), 'endpoint' => $d['endpoint'], 'created_at' => now(), 'updated_at' => now()],
+        );
+        return response()->json(['ok' => true]);
+    }
+
+    public function pushHapus(Request $r)
+    {
+        $d = $r->validate(['endpoint' => 'required|url|max:1000']);
+        \Illuminate\Support\Facades\DB::table('push_subscriptions')->where('endpoint_hash', hash('sha256', $d['endpoint']))->where('user_id', auth()->id())->delete();
+        return response()->json(['ok' => true]);
     }
 }

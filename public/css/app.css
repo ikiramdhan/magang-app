@@ -206,3 +206,7 @@ input[type=file]{padding:8px;border:1.5px dashed var(--primary-line);background:
 input[type=file]:hover{border-color:var(--primary);background:var(--primary-tint)}
 input[type=file]::file-selector-button{margin-right:var(--s3);min-height:38px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--grad-btn);color:#fff;font:600 14px var(--font);cursor:pointer;box-shadow:0 6px 14px rgb(37 99 235/.25)}
 .pick span{max-width:100%}
+/* pemberitahuan */
+.notif{display:flex;flex-direction:column;gap:2px;padding:var(--s3) var(--s4);border-radius:16px;background:var(--primary-tint);border-left:4px solid var(--primary)}.notif:hover{background:#DCE8FF}
+.nbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:beat 2s ease-in-out infinite}
+.nav a{position:relative}

@@ -28,6 +28,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/profil/password', [MagangController::class, 'password']);
         Route::post('/profil/foto', [MagangController::class, 'photo']);
         Route::delete('/profil/foto', [MagangController::class, 'deletePhoto']);
+        Route::get('/notif', [MagangController::class, 'notifTerbaru']);
+        Route::get('/notif/{notif}/buka', [MagangController::class, 'notifBuka'])->whereNumber('notif');
+        Route::post('/notif/baca', [MagangController::class, 'notifBacaSemua']);
+        Route::post('/push/daftar', [MagangController::class, 'pushDaftar']);
+        Route::post('/push/hapus', [MagangController::class, 'pushHapus']);
     });
 
     // Mentor dan admin

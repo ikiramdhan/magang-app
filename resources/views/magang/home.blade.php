@@ -9,6 +9,14 @@
 @endphp
 <div class="row"><x-avatar :user="$u"/><div><div class="muted sm">Halo,</div><b style="font-size:18px">{{ $u->name }}</b></div></div>
 
+@if($notifs->count())
+<section class="card col" style="gap:var(--s2)" aria-label="Pemberitahuan">
+ <div class="row between"><b>Pemberitahuan</b><form method="post" action="/magang/notif/baca" style="margin:0">@csrf<button class="btn s">Tandai dibaca</button></form></div>
+ @foreach($notifs as $n)<a class="notif" href="/magang/notif/{{ $n->id }}/buka"><b>{{ $n->title }}</b><span class="muted sm">{{ \Illuminate\Support\Str::limit($n->body, 90) }}</span></a>@endforeach
+</section>
+@endif
+<section class="callout row" id="pushask" hidden style="justify-content:space-between"><span class="sm">Aktifkan notifikasi supaya tahu kalau tugas direvisi atau selesai.</span><button type="button" class="btn p s" id="pushgo">Aktifkan</button></section>
+
 <section class="hero col" style="gap:var(--s3)" aria-label="Absensi hari ini">
  <div class="sm" style="opacity:.9">{{ now()->translatedFormat('l, d F Y') }}</div>
  @if(!$ready)<div style="font-size:18px;font-weight:700">Lokasi absensi belum diatur admin.</div>

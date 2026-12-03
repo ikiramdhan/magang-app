@@ -27,6 +27,11 @@ class ReviewController extends Controller
             'status' => $d['decision'] === 'terima' ? 'selesai' : 'revisi',
             'review_comment' => $d['review_comment'] ?? null, 'reviewed_by' => $me->id, 'reviewed_at' => now(),
         ]);
+        $acc = $d['decision'] === 'terima';
+        \App\Support\Notify::to($task->assignee,
+            $acc ? 'Tugas selesai' : 'Tugas perlu revisi',
+            $acc ? $task->title.' sudah diterima mentor.'.(filled($d['review_comment'] ?? null) ? ' Catatan: '.$d['review_comment'] : '') : $task->title.': '.$d['review_comment'],
+            '/magang/tugas/'.$task->id);
         return redirect('/panel/review')->with('ok', $d['decision'] === 'terima' ? 'Tugas diterima.' : 'Revisi dikirim ke anak magang.');
     }
 }
