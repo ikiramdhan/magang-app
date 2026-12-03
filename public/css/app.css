@@ -161,3 +161,15 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
 .iosg-arrow{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:34px;font-weight:700;color:#fff;animation:bob 1.1s ease-in-out infinite;text-shadow:0 2px 8px rgb(0 0 0/.4)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 [hidden]{display:none!important}
+/* detail anak magang + menu panel di HP */
+.prof{display:flex;flex-direction:column;gap:var(--s4)}.prof .ihead h1{font-size:22px;margin-bottom:6px}.prof .kv{border-bottom:0;padding-bottom:0}
+.pbtn{display:flex;gap:var(--s2);flex-wrap:wrap}
+@media(min-width:861px){.prof{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--s6);align-items:center}.prof .kv{grid-column:2;grid-row:1/3;border:0;padding:0}.prof .iprog{grid-column:1/3}.prof .pbtn{grid-column:3;grid-row:1;flex-direction:column}}
+@media(max-width:860px){
+ .side{position:sticky;top:0;z-index:30;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;gap:var(--s2);padding:var(--s2) var(--s3);background:rgb(255 255 255/.9)}
+ .side::-webkit-scrollbar{display:none}
+ .side a{scroll-snap-align:center;min-height:40px;padding:0 var(--s3);font-size:14px}.side .outform{display:none}
+ .card{padding:var(--s4);border-radius:20px}
+ .kv{grid-template-columns:64px 1fr}
+ td{padding:12px var(--s2)}
+}
