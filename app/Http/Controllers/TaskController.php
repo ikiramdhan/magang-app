@@ -38,7 +38,8 @@ class TaskController extends Controller
                 'source' => 'mentor', 'priority' => $d['priority'], 'status' => 'belum', 'task_date' => $d['task_date'], 'due_date' => $d['due_date'] ?? null,
             ]);
             foreach ($r->file('files', []) as $f) {
-                $t->files()->create(['kind' => 'lampiran', 'path' => $f->store('tugas/'.$t->id, 'public'), 'name' => $f->getClientOriginalName(), 'mime' => $f->getClientMimeType()]);
+                $sv = \App\Support\Img::save($f, 'tugas/'.$t->id, 'public');
+                $t->files()->create(['kind' => 'lampiran', 'path' => $sv['path'], 'name' => $f->getClientOriginalName(), 'mime' => $sv['mime']]);
             }
         }
         return back()->with('ok', 'Tugas dibagikan.');

@@ -51,7 +51,7 @@ class MagangController extends Controller
         if ($dist > (int) Config::get('radius')) {
             return back()->withErrors(['absen' => "Kamu di luar area absensi ({$dist} m dari ".Config::get('office_name').', batas '.Config::get('radius').' m).']);
         }
-        $path = $r->hasFile('selfie') ? $r->file('selfie')->store('selfie/'.today()->format('Y-m'), 'local') : null;
+        $path = $r->hasFile('selfie') ? \App\Support\Img::save($r->file('selfie'), 'selfie/'.today()->format('Y-m'), 'local', 800, 72)['path'] : null;
         $att = Attendance::firstOrNew(['user_id' => $u->id, 'date' => today()->toDateString()]);
 
         if ($r->type === 'masuk') {
@@ -109,7 +109,8 @@ class MagangController extends Controller
         }
         $task->update(['status' => 'review', 'intern_note' => $r->intern_note, 'submitted_at' => now()]);
         foreach ($r->file('bukti', []) as $f) {
-            $task->files()->create(['kind' => 'bukti', 'path' => $f->store('tugas/'.$task->id, 'public'), 'name' => $f->getClientOriginalName(), 'mime' => $f->getClientMimeType()]);
+            $sv = \App\Support\Img::save($f, 'tugas/'.$task->id, 'public');
+            $task->files()->create(['kind' => 'bukti', 'path' => $sv['path'], 'name' => $f->getClientOriginalName(), 'mime' => $sv['mime']]);
         }
         return redirect('/magang')->with('ok', 'Tugas dikirim untuk di-review.');
     }
@@ -144,7 +145,7 @@ class MagangController extends Controller
         $r->validate(['photo' => 'required|image|max:4096']);
         $u = auth()->user();
         if ($u->avatar) Storage::disk('public')->delete($u->avatar);
-        $u->update(['avatar' => $r->file('photo')->store('avatar', 'public')]);
+        $u->update(['avatar' => \App\Support\Img::save($r->file('photo'), 'avatar', 'public', 512, 82)['path']]);
         return back()->with('ok', 'Foto profil diperbarui.');
     }
 
