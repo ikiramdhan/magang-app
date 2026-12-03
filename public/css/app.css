@@ -121,3 +121,10 @@ tbody tr:first-child td{border-top:0}
 .auth-card{padding:var(--s6);animation:rise .7s .1s backwards;box-shadow:0 24px 60px rgb(37 99 235/.18)}
 .auth-head{display:flex;gap:var(--s3);align-items:center}
 @media(max-width:860px){.auth{grid-template-columns:1fr;gap:var(--s4);align-content:center}.auth-hero{text-align:center;padding:var(--s3) 0 0}.auth-hero h1{font-size:32px;margin-top:var(--s3)}.auth-hero p{margin:0 auto}.auth-hero ul{display:none}.auth-card{padding:var(--s5)}}
+/* kartu anak magang */
+.gcard{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),380px))}
+.icard{display:flex;flex-direction:column;gap:var(--s4)}
+.ihead{display:flex;align-items:center;gap:var(--s3)}.ihead .av.lg{width:56px;height:56px;font-size:19px;box-shadow:0 0 0 2px #fff,0 0 0 4px #BCD4FF}.ihead b{font-size:17px;display:block;line-height:1.25}.ihead>.pill{align-self:flex-start}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:8px var(--s3);margin:0;padding:var(--s3) 0;border-block:1px solid var(--line-soft);font-size:14px}.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.iprog{display:flex;flex-direction:column;gap:6px}
+.search{position:relative}.search .ic{position:absolute;left:16px;top:13px;color:var(--muted)}.search input{padding-left:44px;border-radius:var(--r-pill)}
