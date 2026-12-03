@@ -21,7 +21,7 @@
   <h2>Buat tugas baru</h2>
   <label class="f">Judul<input name="title" required maxlength="150" value="{{ old('title') }}"></label>
   <label class="f">Deskripsi<textarea name="description" rows="3">{{ old('description') }}</textarea></label>
-  <div class="f" style="font-size:13px;font-weight:600;color:#3D4366">Untuk
+  <div class="lbl">Untuk
    <div class="chips" style="margin-top:6px">@foreach($interns as $i)<label class="chip row" style="gap:6px"><input type="checkbox" name="assigned[]" value="{{ $i->id }}"> {{ $i->name }}</label>@endforeach</div></div>
   <div class="row"><label class="f grow">Tanggal<input type="date" name="task_date" value="{{ today()->toDateString() }}" required></label><label class="f grow">Tenggat<input type="date" name="due_date"></label></div>
   <label class="f">Prioritas<select name="priority"><option value="rendah">Rendah</option><option value="sedang" selected>Sedang</option><option value="tinggi">Tinggi</option></select></label>

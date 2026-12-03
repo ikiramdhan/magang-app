@@ -21,7 +21,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/tugas', [MagangController::class, 'storeTask']);
         Route::get('/tugas/{task}', [MagangController::class, 'task']);
         Route::post('/tugas/{task}', [MagangController::class, 'updateTask']);
+        Route::get('/riwayat', [MagangController::class, 'history']);
         Route::get('/profil', [MagangController::class, 'profile']);
+        Route::post('/profil/password', [MagangController::class, 'password']);
         Route::post('/profil/foto', [MagangController::class, 'photo']);
         Route::delete('/profil/foto', [MagangController::class, 'deletePhoto']);
     });

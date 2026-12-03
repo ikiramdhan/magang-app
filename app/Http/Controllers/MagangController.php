@@ -119,6 +119,26 @@ class MagangController extends Controller
         return view('magang.profile', ['u' => auth()->user()->load('mentors'), 'p' => auth()->user()->periodProgress()]);
     }
 
+    public function history()
+    {
+        $u = auth()->user();
+        $rows = Attendance::where('user_id', $u->id)->orderByDesc('date')->limit(31)->get();
+        return view('magang.history', ['rows' => $rows, 'sum' => [
+            'hadir' => $rows->whereIn('status', ['hadir', 'terlambat'])->count(),
+            'terlambat' => $rows->where('status', 'terlambat')->count(),
+            'izin' => $rows->whereIn('status', ['izin', 'sakit'])->count(),
+            'alpa' => $rows->where('status', 'alpa')->count(),
+        ]]);
+    }
+
+    public function password(Request $r)
+    {
+        $d = $r->validate(['current_password' => 'required|current_password', 'password' => 'required|min:8|confirmed'],
+            ['current_password.current_password' => 'Password lama salah.', 'password.confirmed' => 'Konfirmasi password tidak sama.']);
+        $r->user()->update(['password' => $d['password']]);
+        return back()->with('ok', 'Password diganti.');
+    }
+
     public function photo(Request $r)
     {
         $r->validate(['photo' => 'required|image|max:4096']);

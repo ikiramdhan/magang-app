@@ -14,7 +14,7 @@
   @endforeach
   <form method="post" action="/keluar" style="margin-top:auto">@csrf<button class="btn" style="width:100%">Keluar ({{ $u->name }})</button></form>
  </nav>
- <main class="main">
+ <main class="main" id="isi">
   <x-flash/>
   @yield('content')
  </main>

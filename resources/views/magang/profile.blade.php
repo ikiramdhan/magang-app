@@ -10,5 +10,11 @@
  <div class="row between"><span class="muted">Mulai</span><b>{{ $u->start_date?->translatedFormat('d F Y') ?? '-' }}</b></div><div class="row between"><span class="muted">Selesai</span><b>{{ $u->end_date?->translatedFormat('d F Y') ?? '-' }}</b></div>
  @if($p)<div><div class="bar"><i style="width:{{ round($p['day']/$p['total']*100) }}%"></i></div><div class="muted">Hari ke-{{ $p['day'] }} dari {{ $p['total'] }}, sisa {{ $p['left'] }} hari</div></div>@endif
  <div class="row between"><span class="muted">Mentor</span><b>{{ $u->mentors->pluck('name')->implode(', ') ?: '-' }}</b></div></div>
-<form method="post" action="/keluar">@csrf<button class="btn r" style="width:100%">Keluar</button></form>
+<details class="card"><summary><b>Ganti password</b></summary>
+ <form method="post" action="/magang/profil/password" class="col" style="margin-top:var(--s3)">@csrf
+  <label class="f">Password lama<input type="password" name="current_password" autocomplete="current-password" required></label>
+  <label class="f">Password baru (min. 8 karakter)<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+  <label class="f">Ulangi password baru<input type="password" name="password_confirmation" autocomplete="new-password" required></label>
+  <button class="btn p">Simpan password</button></form></details>
+<form method="post" action="/keluar">@csrf<button class="btn r big">Keluar</button></form>
 @endsection

@@ -6,7 +6,7 @@
  <div class="muted sm">{{ $task->source === 'self' ? 'Tugas mandiri' : 'Dari '.$task->creator->name }}@if($task->due_date) · tenggat {{ $task->due_date->format('d M Y') }}@endif</div>
  @if($task->description)<div>{{ $task->description }}</div>@endif
  @foreach($task->files->where('kind','lampiran') as $f)<a class="btn s" target="_blank" href="{{ $f->url() }}">{{ $f->name }}</a>@endforeach
- @if($task->review_comment)<div class="task" style="background:#FFF1D6"><div><b>Komentar mentor</b><br>{{ $task->review_comment }}</div></div>@endif</div>
+ @if($task->review_comment)<div class="callout warn"><div><b>Komentar mentor</b><br>{{ $task->review_comment }}</div></div>@endif</div>
 @if(in_array($task->status, ['belum']))
  <form method="post" action="/magang/tugas/{{ $task->id }}">@csrf<input type="hidden" name="action" value="mulai"><button class="btn p" style="width:100%">Mulai kerjakan</button></form>
 @endif

@@ -12,17 +12,17 @@
  <div class="sm" style="opacity:.85">Progres tugas hari ini</div>
  <div style="font-size:26px;font-weight:700">{{ $stat['selesai'] }} dari {{ $stat['tugas'] }} tugas selesai</div>
  @php $pct = $stat['tugas'] ? round($stat['selesai']/$stat['tugas']*100) : 0; @endphp
- <div class="bar" style="margin-top:12px;background:rgba(255,255,255,.3)"><i style="width:{{ $pct }}%;background:#fff"></i></div>
+ <div class="bar" style="margin-top:12px"><i style="width:{{ $pct }}%"></i></div>
  <div class="sm" style="margin-top:6px">{{ $pct }}%</div>
 </div>
 <div class="grid g2">
  <div class="card col"><h2>Antrean review</h2>
   @forelse($queue as $t)
    <a class="task" href="/panel/review?task={{ $t->id }}"><x-avatar :user="$t->assignee"/><div class="grow"><b>{{ $t->title }}</b><div class="muted sm">{{ $t->assignee->name }} · {{ $t->submitted_at?->diffForHumans() }}</div></div></a>
-  @empty<div class="muted">Tidak ada yang menunggu review.</div>@endforelse
+  @empty<div class="empty">Tidak ada tugas yang menunggu review.</div>@endforelse
  </div>
  <div class="card col"><h2>Perlu perhatian</h2>
-  @forelse($attention as $a)<div class="task">{{ $a }}</div>@empty<div class="muted">Semua aman.</div>@endforelse
+  @forelse($attention as $a)<div class="task">{{ $a }}</div>@empty<div class="empty">Semua aman, tidak ada yang perlu ditindaklanjuti.</div>@endforelse
  </div>
 </div>
 <div class="card col"><h2>Anak magang hari ini</h2>
