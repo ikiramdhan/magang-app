@@ -187,3 +187,15 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
  .sheet-card form{margin-top:var(--s2)}
 }
 @keyframes sheetin{from{transform:translateY(100%)}to{transform:none}}
+/* tabel jadi kartu di HP */
+@media(max-width:860px){
+ .scroll{overflow:visible}
+ .rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}.rt thead{display:none}
+ .rt tr{padding:var(--s3) 0;border-top:1px solid var(--line-soft)}.rt tbody tr:first-child{border-top:0}
+ .rt td{border:0;padding:5px 0;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);text-align:right;background:transparent!important}
+ .rt td::before{content:attr(data-l);color:var(--muted);font-size:13px;font-weight:600;text-align:left;flex:none}
+ .rt td:first-child{display:block;text-align:left;font-weight:700;padding-bottom:var(--s2)}.rt td:first-child::before{display:none}
+ .rt td[data-l=""]{justify-content:flex-end}.rt td[data-l=""]::before{display:none}
+ .rt td .row{justify-content:flex-end}.rt td:first-child .row{justify-content:flex-start}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--s4)*-1);padding:2px var(--s4);scrollbar-width:none;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}.chip{flex:none;white-space:nowrap;scroll-snap-align:start}
+}

@@ -100,6 +100,9 @@ document.querySelectorAll('select').forEach(sel=>{
  if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a.length){flag(true);hideBanner(false);setBtns()}}).catch(()=>{});
 })();
 </script>
+<script>
+document.querySelectorAll('table').forEach(t=>{if(t.closest('.paper'))return;const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!h.length)return;t.classList.add('rt');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=h[i]||''))});
+</script>
 @stack('scripts')
 </body>
 </html>
