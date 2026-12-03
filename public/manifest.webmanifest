@@ -1,1 +1,52 @@
-{"name":"Magang DIKP","short_name":"Magang DIKP","start_url":"/","scope":"/","display":"standalone","background_color":"#EEF4FF","theme_color":"#1D4ED8","icons":[{"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+ "name": "Magang DIKP",
+ "short_name": "Magang DIKP",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#EEF4FF",
+ "theme_color": "#1D4ED8",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "id": "/",
+ "lang": "id",
+ "orientation": "portrait",
+ "categories": [
+  "productivity",
+  "education"
+ ],
+ "description": "Absensi dan tugas harian anak magang DIKP",
+ "shortcuts": [
+  {
+   "name": "Absen",
+   "url": "/magang",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Riwayat",
+   "url": "/magang/riwayat",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

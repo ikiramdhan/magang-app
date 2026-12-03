@@ -14,6 +14,12 @@
 <a class="skip" href="#isi">Lewati ke konten</a>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 @yield('body')
+<aside class="pwa" id="pwa" hidden role="dialog" aria-label="Pasang aplikasi">
+ <img src="/icons/icon-192.png" alt="" width="44" height="44">
+ <div class="grow"><b>Pasang aplikasi Magang DIKP</b><div class="sm muted" id="pwatext">Buka lebih cepat dari layar utama, tampil layar penuh.</div></div>
+ <button type="button" class="btn p s" id="pwago">Pasang</button>
+ <button type="button" class="pwax" id="pwax" aria-label="Tutup">&times;</button>
+</aside>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}</script>
 <script>
 document.addEventListener('submit',e=>{const b=e.target.querySelector('button:not([type=button])');if(b&&!e.defaultPrevented){setTimeout(()=>{b.disabled=true;b.classList.add('loading')},0)}});
@@ -50,6 +56,28 @@ document.querySelectorAll('select').forEach(sel=>{
  sel.form?.addEventListener('reset',()=>setTimeout(paint));
  paint();
 });
+</script>
+<script>
+(()=>{
+ const box=document.getElementById('pwa'),txt=document.getElementById('pwatext'),go=document.getElementById('pwago');
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let ev=null;const K='pwa-x';
+ const snoozed=()=>{try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}};
+ const hideBanner=(save)=>{box.hidden=true;if(save){try{localStorage.setItem(K,Date.now())}catch(e){}}};
+ const setBtns=()=>document.querySelectorAll('[data-install]').forEach(b=>b.hidden=standalone()||!(ev||ios));
+ const iosHelp=()=>{txt.innerHTML='Ketuk ikon <b>Bagikan</b> di Safari, lalu pilih <b>Tambah ke Layar Utama</b>.';go.hidden=true;box.hidden=false};
+ const install=async()=>{
+  if(ev){ev.prompt();const r=await ev.userChoice;ev=null;hideBanner(r.outcome!=='accepted');setBtns()}
+  else if(ios)iosHelp();
+ };
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;setBtns();if(!standalone()&&!snoozed())box.hidden=false});
+ addEventListener('appinstalled',()=>{ev=null;hideBanner(false);setBtns()});
+ go.onclick=install;document.getElementById('pwax').onclick=()=>hideBanner(true);
+ document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){if(ev||ios)install();else alert('Buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.')}});
+ if(ios&&!standalone()&&!snoozed()){txt.textContent='Pasang di layar utama supaya buka lebih cepat.';box.hidden=false}
+ setBtns();
+})();
 </script>
 @stack('scripts')
 </body>

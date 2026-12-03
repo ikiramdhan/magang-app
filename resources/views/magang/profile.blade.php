@@ -16,5 +16,6 @@
   <label class="f">Password baru (min. 8 karakter)<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
   <label class="f">Ulangi password baru<input type="password" name="password_confirmation" autocomplete="new-password" required></label>
   <button class="btn p">Simpan password</button></form></details>
+<button type="button" class="btn big" data-install hidden><x-icon name="download" :size="18"/>Pasang aplikasi</button>
 <form method="post" action="/keluar">@csrf<button class="btn r big">Keluar</button></form>
 @endsection
