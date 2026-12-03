@@ -113,6 +113,24 @@ document.querySelectorAll('select').forEach(sel=>{
 <script>
 document.querySelectorAll('table').forEach(t=>{if(t.closest('.paper'))return;const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!h.length)return;t.classList.add('rt');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.l=h[i]||''))});
 </script>
+<script>
+(()=>{let box,img,cap,items=[],i=0,sx=0;
+ const build=()=>{box=document.createElement('div');box.className='lb';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Pratinjau gambar');
+  box.innerHTML='<button type="button" class="lb-x" aria-label="Tutup">&times;</button><button type="button" class="lb-p" aria-label="Sebelumnya">&#8249;</button><img alt=""><button type="button" class="lb-n" aria-label="Berikutnya">&#8250;</button><div class="lb-c"></div>';
+  document.body.appendChild(box);img=box.querySelector('img');cap=box.querySelector('.lb-c');
+  box.addEventListener('click',e=>{if(e.target.closest('.lb-p'))go(-1);else if(e.target.closest('.lb-n'))go(1);else if(e.target!==img)close()});
+  img.addEventListener('click',()=>close());
+  box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true})};
+ const show=()=>{img.src=items[i].href;cap.textContent=items.length>1?(i+1)+' / '+items.length:'';box.classList.toggle('one',items.length<2)};
+ const go=d=>{if(items.length<2)return;i=(i+d+items.length)%items.length;show()};
+ const open=(list,k)=>{if(!box)build();items=list;i=k;show();box.hidden=false;document.body.style.overflow='hidden';history.pushState({lb:1},'')};
+ const close=(pop)=>{if(!box||box.hidden)return;box.hidden=true;img.removeAttribute('src');document.body.style.overflow='';if(!pop&&history.state&&history.state.lb)history.back()};
+ addEventListener('popstate',()=>close(true));
+ addEventListener('keydown',e=>{if(!box||box.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-lb]');if(!a)return;e.preventDefault();const l=[...document.querySelectorAll('a[data-lb]')];open(l,l.indexOf(a))});
+})();
+</script>
 @stack('scripts')
 </body>
 </html>

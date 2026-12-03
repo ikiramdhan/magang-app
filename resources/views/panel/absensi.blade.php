@@ -12,7 +12,7 @@
    <td>{{ $a?->check_in_at?->format('H:i') ?? '-' }}</td><td>{{ $a?->check_out_at?->format('H:i') ?? '-' }}</td>
    <td>@if($a)<span class="pill {{ $a->status }}">{{ $a->statusLabel() }}</span>@else<span class="pill">Belum absen</span>@endif</td>
    <td>{{ $a?->in_distance !== null ? $a->in_distance.' m' : '-' }}</td>
-   <td>@if($a?->in_selfie)<a class="btn s" target="_blank" href="/berkas/selfie/{{ $a->id }}/masuk">Lihat</a>@else - @endif</td></tr>
+   <td>@if($a?->in_selfie)<a class="btn s" data-lb href="/berkas/selfie/{{ $a->id }}/masuk">Lihat</a>@else - @endif</td></tr>
  @endforeach</tbody></table></div></div>
  <div class="card col"><h2>Area absensi {{ $cfg['office_name'] }}</h2>
   <div class="row between"><span class="muted">Titik</span><b>{{ $ready ? $cfg['office_lat'].', '.$cfg['office_lng'] : 'Belum diisi' }}</b></div>

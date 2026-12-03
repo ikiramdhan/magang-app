@@ -13,7 +13,7 @@
   <div class="rvh"><div class="row" style="flex-wrap:nowrap"><x-avatar :user="$task->assignee"/><div><h2>{{ $task->title }}</h2><div class="muted sm">{{ $task->assignee->name }} · {{ $task->source === 'self' ? 'Tugas mandiri' : 'Dari '.$task->creator->name }}</div></div></div><span class="pill review">Menunggu review</span></div>
   @if($task->description)<div><b class="sm">Deskripsi</b><div>{{ $task->description }}</div></div>@endif
   <div><b class="sm">Bukti dari anak magang</b><div class="chips evid" style="margin-top:6px">
-   @forelse($task->files->where('kind','bukti') as $f)@if($f->isImage())<a target="_blank" href="{{ $f->url() }}"><img src="{{ $f->url() }}" alt="{{ $f->name }}"></a>@else<a class="btn s" target="_blank" href="{{ $f->url() }}">{{ $f->name }}</a>@endif
+   @forelse($task->files->where('kind','bukti') as $f)@if($f->isImage())<a data-lb href="{{ $f->url() }}"><img src="{{ $f->url() }}" alt="{{ $f->name }}"></a>@else<a class="btn s" target="_blank" href="{{ $f->url() }}">{{ $f->name }}</a>@endif
    @empty<span class="muted">Tidak ada berkas.</span>@endforelse</div></div>
   @if($task->intern_note)<div><b class="sm">Catatan anak magang</b><div class="callout">{{ $task->intern_note }}</div></div>@endif
   <label class="f">Komentar untuk anak magang<textarea name="review_comment" rows="3" placeholder="Tulis komentar atau alasan revisi"></textarea></label>
