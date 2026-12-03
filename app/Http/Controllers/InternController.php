@@ -6,6 +6,10 @@ use App\Models\Attendance;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Mail\AkunBaru;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class InternController extends Controller
@@ -53,7 +57,7 @@ class InternController extends Controller
         $d = $r->validate([
             'name' => 'required|max:100',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user?->id)],
-            'password' => [$user ? 'nullable' : 'required', 'min:8'],
+            'password' => ['nullable', 'min:8'],
             'role' => 'required|in:admin,mentor,magang',
             'phone' => 'nullable|max:30', 'school' => 'nullable|max:150',
             'start_date' => 'nullable|date', 'end_date' => 'nullable|date|after_or_equal:start_date',
@@ -62,8 +66,37 @@ class InternController extends Controller
 
         $d['is_active'] = $r->boolean('is_active', true);
         if (blank($d['password'] ?? null)) unset($d['password']);
-        $user = $user?->exists ? tap($user)->update($d) : User::create($d);
+        $baru = ! $user?->exists;
+        if ($baru) $d['password'] = Str::random(40);
+        $user = $baru ? User::create($d) : tap($user)->update($d);
         $user->mentors()->sync($d['role'] === 'magang' ? ($d['mentor_ids'] ?? []) : []);
+        if ($baru) {
+            return redirect('/panel/akun')->with($this->undang($user) ? 'ok' : 'warn',
+                $this->undang_pesan ?? '');
+        }
         return redirect('/panel/akun')->with('ok', 'Akun disimpan.');
+    }
+
+    public function invite(User $user)
+    {
+        return back()->with($this->undang($user) ? 'ok' : 'warn', $this->undang_pesan);
+    }
+
+    private ?string $undang_pesan = null;
+
+    /** Kirim email berisi link buat password. Gagal kirim tidak membatalkan akun. */
+    private function undang(User $user): bool
+    {
+        try {
+            $token = Password::broker()->createToken($user);
+            $link = url('/atur-password/'.$token).'?email='.urlencode($user->email);
+            Mail::to($user->email)->send(new AkunBaru($user, $link, (int) round(config('auth.passwords.users.expire') / 1440)));
+            $this->undang_pesan = 'Akun disimpan. Undangan dikirim ke '.$user->email.'.';
+            return true;
+        } catch (\Throwable $e) {
+            report($e);
+            $this->undang_pesan = 'Akun disimpan, tapi email gagal terkirim. Cek pengaturan email lalu klik Kirim undangan.';
+            return false;
+        }
     }
 }

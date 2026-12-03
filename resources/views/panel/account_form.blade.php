@@ -7,9 +7,10 @@
  <div class="fg">
   <label class="f">Nama<input name="name" value="{{ old('name',$u->name) }}" required></label>
   <label class="f">Email<input type="email" name="email" value="{{ old('email',$u->email) }}" required></label>
-  <label class="f">Password <span class="muted sm" style="font-weight:500">{{ $u->exists ? '(kosongkan jika tidak diubah)' : '' }}</span><input type="password" name="password" minlength="8" {{ $u->exists ? '' : 'required' }}></label>
   <label class="f">Peran<select name="role">@foreach(['magang'=>'Anak magang','mentor'=>'Mentor','admin'=>'Admin'] as $k=>$l)<option value="{{ $k }}" @selected(old('role',$u->role)===$k)>{{ $l }}</option>@endforeach</select></label>
  </div>
+ @if($u->exists)<label class="f">Ganti password <span class="muted sm" style="font-weight:500">(kosongkan jika tidak diubah)</span><input type="password" name="password" minlength="8" autocomplete="new-password"></label>
+ @else<div class="callout">Password dibuat sendiri oleh pemilik akun. Setelah disimpan, email berisi link buat password dikirim otomatis ke alamat di atas.</div>@endif
  <div class="sec">Profil dan periode</div>
  <div class="fg">
   <label class="f">Nomor HP<input name="phone" value="{{ old('phone',$u->phone) }}"></label>

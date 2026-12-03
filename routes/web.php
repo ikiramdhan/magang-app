@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'form'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::get('/atur-password/{token}', [AuthController::class, 'setForm']);
+    Route::post('/atur-password', [AuthController::class, 'setSave'])->middleware('throttle:10,1');
 });
 
 Route::middleware('auth')->group(function () {
@@ -52,6 +54,7 @@ Route::middleware('auth')->group(function () {
             Route::get('/akun', [InternController::class, 'accounts']);
             Route::get('/akun/baru', [InternController::class, 'form']);
             Route::post('/akun', [InternController::class, 'save']);
+            Route::post('/akun/{user}/undang', [InternController::class, 'invite'])->middleware('throttle:6,1');
             Route::get('/akun/{user}', [InternController::class, 'form']);
             Route::post('/akun/{user}', [InternController::class, 'save']);
         });
