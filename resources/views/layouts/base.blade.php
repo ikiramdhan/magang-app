@@ -25,6 +25,32 @@ document.querySelectorAll('.bar i').forEach(i=>{const w=i.style.width;i.style.wi
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';const z=Math.max(r.width,r.height)*2;s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),600)});
 })();
 </script>
+<script>
+document.querySelectorAll('select').forEach(sel=>{
+ const w=document.createElement('div');w.className='dd'+(sel.style.width==='auto'?' auto':'');sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.classList.add('dd-native');sel.tabIndex=-1;
+ const b=document.createElement('button');b.type='button';b.className='dd-btn';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');
+ b.innerHTML='<span class="dd-val"></span><svg class="dd-ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+ const ul=document.createElement('ul');ul.className='dd-list';ul.setAttribute('role','listbox');
+ w.append(b,ul);let hi=-1;
+ const items=[...sel.options].map((o,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=o.textContent;li.dataset.i=i;if(o.disabled)li.className='off';ul.appendChild(li);return li});
+ const paint=()=>{b.querySelector('.dd-val').textContent=sel.options[sel.selectedIndex]?.textContent||'';items.forEach((li,i)=>li.setAttribute('aria-selected',i===sel.selectedIndex))};
+ const open=()=>{w.classList.add('open');b.setAttribute('aria-expanded','true');w.classList.toggle('up',b.getBoundingClientRect().bottom+ul.offsetHeight+16>innerHeight&&b.getBoundingClientRect().top>ul.offsetHeight);hi=sel.selectedIndex;mark()};
+ const close=()=>{w.classList.remove('open');b.setAttribute('aria-expanded','false')};
+ const mark=()=>items.forEach((li,i)=>{li.classList.toggle('hi',i===hi);if(i===hi)li.scrollIntoView({block:'nearest'})});
+ const pick=i=>{if(sel.options[i]?.disabled)return;if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}))}paint();close();b.focus()};
+ b.onclick=()=>w.classList.contains('open')?close():open();
+ ul.onclick=e=>{const li=e.target.closest('li');if(li)pick(+li.dataset.i)};
+ b.onkeydown=e=>{const o=w.classList.contains('open');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!o)return open();hi=Math.max(0,Math.min(items.length-1,hi+(e.key==='ArrowDown'?1:-1)));mark()}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();o?pick(hi):open()}
+  else if(e.key==='Escape'&&o){e.preventDefault();close()}
+  else if(e.key==='Tab'){close()}
+  else if(e.key.length===1){const k=e.key.toLowerCase(),n=items.findIndex((li,i)=>i>hi&&li.textContent.toLowerCase().startsWith(k));const m=n>-1?n:items.findIndex(li=>li.textContent.toLowerCase().startsWith(k));if(m>-1){hi=m;o?mark():pick(m)}}};
+ document.addEventListener('click',e=>{if(!w.contains(e.target))close()});
+ sel.form?.addEventListener('reset',()=>setTimeout(paint));
+ paint();
+});
+</script>
 @stack('scripts')
 </body>
 </html>
