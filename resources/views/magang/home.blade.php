@@ -21,7 +21,7 @@
    <input type="hidden" name="type" value="{{ $type }}"><input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng"><input type="hidden" name="accuracy" id="acc">
    <input type="file" name="selfie" id="selfie" accept="image/*" capture="user" hidden>
    <div class="gps" id="gps" role="status" aria-live="polite"><i></i><span id="gpstext">Mencari lokasi...</span></div>
-   <button type="button" class="btn big" id="go" disabled>Absen {{ $type }}{{ $cfg['selfie_required'] === '1' ? ' dan ambil swafoto' : '' }}</button>
+   <button type="button" class="btn big" id="go" disabled>@if($cfg['selfie_required'] === '1')<x-icon name="camera" :size="22"/>@endif Absen {{ $type }}</button>
   </form>
  @endif
 </section>
@@ -38,7 +38,7 @@
 <h2>Tugas hari ini</h2>
 @forelse($tasks as $t)<a class="task" href="/magang/tugas/{{ $t->id }}"><div class="grow"><b>{{ $t->title }}</b><div class="muted sm">{{ $t->source === 'self' ? 'Tugas mandiri' : 'Dari mentor' }}@if($t->due_date) · tenggat {{ $t->due_date->format('d M') }}@endif</div></div><span class="pill {{ $t->status }}">{{ $t->statusLabel() }}</span></a>
 @empty<div class="empty">Belum ada tugas. Tambahkan tugasmu sendiri di bawah, atau tunggu tugas dari mentor.</div>@endforelse
-<details class="card"><summary><b>+ Tambah tugas sendiri</b></summary>
+<details class="card"><summary><b><x-icon name="plus" :size="18"/> Tambah tugas sendiri</b></summary>
  <form method="post" action="/magang/tugas" class="col" style="margin-top:var(--s3)">@csrf
   <label class="f">Judul<input name="title" required maxlength="150"></label><label class="f">Deskripsi (opsional)<textarea name="description" rows="2"></textarea></label>
   <label class="f">Prioritas<select name="priority"><option value="rendah">Rendah</option><option value="sedang" selected>Sedang</option><option value="tinggi">Tinggi</option></select></label><button class="btn p">Tambah tugas</button></form></details>

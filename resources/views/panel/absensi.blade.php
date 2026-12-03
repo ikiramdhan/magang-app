@@ -3,7 +3,7 @@
 @section('content')
 <div class="row between"><div><h1>Absensi</h1><div class="muted">Kehadiran anak magang dengan lokasi dan swafoto</div></div>
  <form class="row" method="get"><input type="date" name="tanggal" value="{{ $date->toDateString() }}" onchange="this.form.submit()" style="width:auto">
- <a class="btn" href="/panel/absensi.csv?tanggal={{ $date->toDateString() }}">Ekspor Excel</a></form></div>
+ <a class="btn" href="/panel/absensi.csv?tanggal={{ $date->toDateString() }}"><x-icon name="download" :size="18"/>Ekspor Excel</a></form></div>
 @unless($ready)<div class="flash bad">Titik absensi belum diatur. Admin perlu mengisi koordinat di <a href="/panel/pengaturan"><u>Pengaturan</u></a>.</div>@endunless
 <div class="grid g2" style="align-items:start">
  <div class="card"><div class="scroll"><table><thead><tr><th>Nama</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Jarak</th><th>Swafoto</th></tr></thead><tbody>

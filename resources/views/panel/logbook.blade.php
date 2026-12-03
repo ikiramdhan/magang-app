@@ -3,7 +3,7 @@
 @section('content')
 @php $qs = http_build_query(['magang' => $intern?->id, 'mode' => $mode, 'tanggal' => $ref->toDateString()]); @endphp
 <div class="row between"><div><h1>Logbook dan rekap</h1><div class="muted">Rekap kehadiran dan kegiatan, siap diekspor</div></div>
- <div class="row"><a class="btn" href="/panel/logbook.csv?{{ $qs }}">Ekspor Excel</a><a class="btn p" target="_blank" href="/panel/logbook/cetak?{{ $qs }}">Ekspor logbook PDF</a></div></div>
+ <div class="row"><a class="btn" href="/panel/logbook.csv?{{ $qs }}"><x-icon name="download" :size="18"/>Ekspor Excel</a><a class="btn p" target="_blank" href="/panel/logbook/cetak?{{ $qs }}"><x-icon name="download" :size="18"/>Ekspor logbook PDF</a></div></div>
 <form method="get" class="row">
  <select name="mode" onchange="this.form.submit()" style="width:auto">@foreach(['harian'=>'Harian','mingguan'=>'Mingguan','bulanan'=>'Bulanan'] as $k=>$l)<option value="{{ $k }}" @selected($mode===$k)>{{ $l }}</option>@endforeach</select>
  <select name="magang" onchange="this.form.submit()" style="width:auto">@foreach($interns as $i)<option value="{{ $i->id }}" @selected($intern?->id===$i->id)>{{ $i->name }}</option>@endforeach</select>

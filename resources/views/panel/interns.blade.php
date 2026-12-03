@@ -2,7 +2,7 @@
 @section('title','Anak magang - Magang DIKP')
 @section('content')
 <div class="row between"><div><h1>Anak magang</h1><div class="muted">{{ $interns->count() }} anak magang aktif</div></div>
- @if(auth()->user()->isAdmin())<a class="btn p" href="/panel/akun/baru">Tambah anak magang</a>@endif</div>
+ @if(auth()->user()->isAdmin())<a class="btn p" href="/panel/akun/baru"><x-icon name="plus" :size="18"/>Tambah anak magang</a>@endif</div>
 <form method="get"><input name="q" value="{{ request('q') }}" placeholder="Cari nama, email, atau asal kampus"></form>
 <div class="grid g3">
 @foreach($interns as $i)@php $s = $stat[$i->id] ?? null; $pct = $s && $s->total ? round($s->done/$s->total*100) : 0; @endphp

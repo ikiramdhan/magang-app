@@ -60,3 +60,6 @@ details.card summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .hero .bar{background:rgb(255 255 255/.3)}.hero .bar i{background:#fff}.hero .btn{box-shadow:none;background:#fff;color:var(--primary-hover);border-color:#fff}.hero .btn:hover{background:var(--primary-tint)}.hero .btn[disabled]{background:#fff}
 .gps{font-size:14px;display:flex;gap:var(--s2);align-items:center}.gps i{width:10px;height:10px;border-radius:50%;background:#FBBF24;flex:none}.gps.ok i{background:#4ADE80}.gps.no i{background:#F87171}
+.ic{flex:none}.side a .ic{opacity:.85}.side a.on .ic{opacity:1}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+details.card summary b{display:inline-flex;align-items:center;gap:var(--s2)}

@@ -10,9 +10,9 @@
  <nav class="side noprint">
   <div class="brand">Magang DIKP</div>
   @foreach($menu as [$href,$label,$key])
-   <a href="{{ $href }}" class="{{ ($active ?? '') === $key ? 'on' : '' }}">{{ $label }}@if($key==='review' && $reviewCount)<span class="badge">{{ $reviewCount }}</span>@endif</a>
+   <a href="{{ $href }}" class="{{ ($active ?? '') === $key ? 'on' : '' }}"><x-icon :name="$key"/>{{ $label }}@if($key==='review' && $reviewCount)<span class="badge">{{ $reviewCount }}</span>@endif</a>
   @endforeach
-  <form method="post" action="/keluar" style="margin-top:auto">@csrf<button class="btn" style="width:100%">Keluar ({{ $u->name }})</button></form>
+  <form method="post" action="/keluar" style="margin-top:auto">@csrf<button class="btn" style="width:100%"><x-icon name="keluar" :size="18"/>Keluar ({{ $u->name }})</button></form>
  </nav>
  <main class="main" id="isi">
   <x-flash/>
