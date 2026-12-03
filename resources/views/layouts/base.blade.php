@@ -14,13 +14,18 @@
 <a class="skip" href="#isi">Lewati ke konten</a>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 @yield('body')
-<div class="iosg" id="iosg" hidden role="dialog" aria-label="Cara memasang di iPhone">
+<div class="iosg" id="iosg" hidden role="dialog" aria-label="Cara memasang aplikasi">
  <div class="iosg-card">
-  <b>Pasang di iPhone</b>
-  <ol>
+  <b id="iosgt">Pasang di iPhone</b>
+  <ol id="iosgi" class="ios-only">
    <li><span class="n">1</span><span>Ketuk ikon <b>Bagikan</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> di bawah layar Safari</span></li>
    <li><span class="n">2</span><span>Geser ke bawah, pilih <b>Tambah ke Layar Utama</b></span></li>
    <li><span class="n">3</span><span>Ketuk <b>Tambah</b> di pojok kanan atas</span></li>
+  </ol>
+  <ol id="andi" hidden>
+   <li><span class="n">1</span><span>Ketuk menu <b>&#8942;</b> (tiga titik) di pojok kanan atas Chrome</span></li>
+   <li><span class="n">2</span><span>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b></span></li>
+   <li><span class="n">3</span><span>Ketuk <b>Instal</b> atau <b>Tambahkan</b></span></li>
   </ol>
   <button type="button" class="btn p big" id="iosgx">Mengerti</button>
  </div>
@@ -80,16 +85,16 @@ document.querySelectorAll('select').forEach(sel=>{
  let ev=null;const K='pwa-x';
  const snoozed=()=>{try{return Date.now()-(+localStorage.getItem(K)||0)<6048e5}catch(e){return false}};
  const hideBanner=(save)=>{box.hidden=true;if(save){try{localStorage.setItem(K,Date.now())}catch(e){}}};
- const setBtns=()=>document.querySelectorAll('[data-install]').forEach(b=>b.hidden=standalone()||!(ev||ios));
- const iosHelp=()=>{box.hidden=true;document.getElementById('iosg').hidden=false};
+ const setBtns=()=>document.querySelectorAll('[data-install]').forEach(b=>b.hidden=standalone());
+ const help=ios=>{box.hidden=true;document.getElementById('iosgt').textContent=ios?'Pasang di iPhone':'Pasang di Android';document.getElementById('iosgi').hidden=!ios;document.getElementById('andi').hidden=ios;document.querySelector('.iosg-arrow').hidden=!ios;document.getElementById('iosg').hidden=false};
  const install=async()=>{
   if(ev){ev.prompt();const r=await ev.userChoice;ev=null;hideBanner(r.outcome!=='accepted');setBtns()}
-  else if(ios)iosHelp();
+  else help(ios);
  };
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;setBtns();if(mine&&!standalone()&&!snoozed())box.hidden=false});
  addEventListener('appinstalled',()=>{flag(true);ev=null;hideBanner(false);setBtns()});
  go.onclick=install;document.getElementById('iosgx').onclick=()=>{document.getElementById('iosg').hidden=true};document.getElementById('pwax').onclick=()=>hideBanner(true);
- document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){if(ev||ios)install();else alert('Buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama.')}});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-install]')){install()}});
  if(mine&&ios&&!standalone()&&!snoozed()){txt.textContent='Pasang di layar utama supaya buka lebih cepat.';box.hidden=false}
  standalone();setBtns();
 })();

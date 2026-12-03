@@ -160,3 +160,4 @@ body:has(.nav) .pwa{bottom:calc(84px + env(safe-area-inset-bottom))}
 .iosg .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary-tint);color:var(--primary-hover);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .iosg-arrow{position:fixed;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:34px;font-weight:700;color:#fff;animation:bob 1.1s ease-in-out infinite;text-shadow:0 2px 8px rgb(0 0 0/.4)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+[hidden]{display:none!important}
