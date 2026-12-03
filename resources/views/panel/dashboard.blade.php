@@ -3,10 +3,10 @@
 @section('content')
 <div><h1>Dashboard</h1><div class="muted">{{ now()->translatedFormat('l, d F Y') }} · {{ $stat['total'] }} anak magang</div></div>
 <div class="grid g4">
- <div class="card stat"><b>{{ $stat['hadir'] }}/{{ $stat['total'] }}</b><span class="muted sm">Hadir hari ini ({{ $stat['terlambat'] }} terlambat)</span></div>
- <div class="card stat"><b>{{ $stat['izin'] }}</b><span class="muted sm">Izin atau sakit</span></div>
- <div class="card stat"><b>{{ $stat['belum'] }}</b><span class="muted sm">Belum absen</span></div>
- <div class="card stat"><b>{{ $stat['review'] }}</b><span class="muted sm">Menunggu review</span></div>
+ <div class="card stat"><i class="si"><x-icon name="absensi" :size="20"/></i><b>{{ $stat['hadir'] }}/{{ $stat['total'] }}</b><span class="muted sm">Hadir hari ini ({{ $stat['terlambat'] }} terlambat)</span></div>
+ <div class="card stat"><i class="si"><x-icon name="riwayat" :size="20"/></i><b>{{ $stat['izin'] }}</b><span class="muted sm">Izin atau sakit</span></div>
+ <div class="card stat"><i class="si"><x-icon name="profil" :size="20"/></i><b>{{ $stat['belum'] }}</b><span class="muted sm">Belum absen</span></div>
+ <div class="card stat"><i class="si"><x-icon name="review" :size="20"/></i><b>{{ $stat['review'] }}</b><span class="muted sm">Menunggu review</span></div>
 </div>
 <div class="hero">
  <div class="sm" style="opacity:.85">Progres tugas hari ini</div>
