@@ -20,7 +20,7 @@
   <form method="post" action="/magang/absen" enctype="multipart/form-data" id="absen" class="col">@csrf
    <input type="hidden" name="type" value="{{ $type }}"><input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng"><input type="hidden" name="accuracy" id="acc">
    <input type="file" name="selfie" id="selfie" accept="image/*" capture="user" hidden>
-   <div class="gps" id="gps" role="status" aria-live="polite"><i></i><span id="gpstext">Mencari lokasi...</span></div>
+   <div class="gps" id="gps" role="status" aria-live="polite"><i></i><span id="gpstext">Mencari lokasi...</span><button type="button" class="btn s" id="gpsretry" hidden>Coba lagi</button></div>
    <button type="button" class="btn big" id="go" disabled>@if($cfg['selfie_required'] === '1')<x-icon name="camera" :size="22"/>@endif Absen {{ $type }}</button>
   </form>
  @endif
@@ -55,13 +55,26 @@
  const dist = (a, b, c, d) => { const x = Math.sin(rad(c - a) / 2) ** 2 + Math.cos(rad(a)) * Math.cos(rad(c)) * Math.sin(rad(d - b) / 2) ** 2; return Math.round(12742000 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x))); };
  const state = (cls, msg, ok) => { box.className = 'gps ' + cls; txt.textContent = msg; go.disabled = !ok; };
  if (!navigator.geolocation) return state('no', 'Browser tidak mendukung lokasi.', false);
- navigator.geolocation.watchPosition(p => {
+ const retry = document.getElementById('gpsretry'); let wid = null;
+ const ok = p => {
+  retry.hidden = true;
   const c = p.coords, d = dist(c.latitude, c.longitude, O.lat, O.lng);
   document.getElementById('lat').value = c.latitude; document.getElementById('lng').value = c.longitude; document.getElementById('acc').value = c.accuracy;
   if (c.accuracy > O.acc) state('', 'Sinyal GPS belum akurat (±' + Math.round(c.accuracy) + ' m). Pindah ke tempat terbuka.', false);
   else if (d > O.r) state('no', 'Kamu ' + d + ' m dari ' + O.name + '. Batas ' + O.r + ' m, dekati lokasi.', false);
   else state('ok', 'Di dalam area ' + O.name + ' (' + d + ' m). Siap absen.', true);
- }, e => state('no', 'Lokasi tidak bisa dibaca. Aktifkan izin lokasi di browser.', false), { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+ };
+ const start = high => {
+  if (wid !== null) navigator.geolocation.clearWatch(wid);
+  wid = navigator.geolocation.watchPosition(ok, e => {
+   if (e.code === 1) { retry.hidden = false; return state('no', 'Izin lokasi ditolak. Ketuk ikon gembok di sebelah alamat, izinkan Lokasi, lalu Coba lagi.', false); }
+   if (e.code === 3 && high) { state('', 'GPS lambat, mencoba lewat jaringan...', false); return start(false); }
+   retry.hidden = false;
+   state('no', e.code === 2 ? 'Lokasi tidak tersedia. Nyalakan Lokasi/GPS di perangkat, lalu Coba lagi.' : 'Lokasi tidak bisa dibaca. Coba lagi di tempat terbuka.', false);
+  }, { enableHighAccuracy: high, maximumAge: 5000, timeout: 15000 });
+ };
+ retry.onclick = () => { retry.hidden = true; state('', 'Mencari lokasi...', false); start(true); };
+ start(true);
  go.onclick = () => need ? sel.click() : f.submit();
  sel.onchange = async () => {
   const file = sel.files[0]; if (!file) return;
