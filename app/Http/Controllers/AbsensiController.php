@@ -22,6 +22,58 @@ class AbsensiController extends Controller
         return view('panel.absensi', ['date' => $date, 'rows' => $rows, 'cfg' => Config::all(), 'ready' => Config::officeReady()]);
     }
 
+    private function rekapData(Request $r): array
+    {
+        $ref = $r->filled('bulan') ? \Carbon\Carbon::parse($r->bulan.'-01') : today()->startOfMonth();
+        $from = $ref->copy()->startOfMonth();
+        $to = $ref->copy()->endOfMonth();
+        $work = Config::workDays() ?: [1, 2, 3, 4, 5];
+        $interns = auth()->user()->visibleInterns()->get();
+        $att = Attendance::whereIn('user_id', $interns->pluck('id'))->whereBetween('date', [$from->toDateString(), $to->toDateString()])->get()
+            ->groupBy('user_id')->map(fn ($g) => $g->keyBy(fn ($a) => $a->date->toDateString()));
+        $rows = $interns->map(function ($u) use ($from, $to, $work, $att) {
+            $mine = $att[$u->id] ?? collect();
+            $s = ['masuk' => 0, 'terlambat' => 0, 'izin' => 0, 'sakit' => 0, 'alpa' => 0, 'libur' => 0, 'kosong' => 0, 'kerja' => 0];
+            $days = [];
+            for ($t = $from->copy(); $t->lte($to); $t->addDay()) {
+                $k = $t->toDateString();
+                $a = $mine[$k] ?? null;
+                $inPeriod = (! $u->start_date || $t->gte($u->start_date)) && (! $u->end_date || $t->lte($u->end_date));
+                $isWork = in_array($t->dayOfWeekIso, $work);
+                if ($a) {
+                    $c = match ($a->status) { 'hadir' => 'h', 'terlambat' => 't', 'izin' => 'z', 'sakit' => 's', default => 'a' };
+                    match ($a->status) { 'hadir' => $s['masuk']++, 'terlambat' => [$s['masuk']++, $s['terlambat']++], 'izin' => $s['izin']++, 'sakit' => $s['sakit']++, default => $s['alpa']++ };
+                } elseif (! $inPeriod || $t->gt(today())) { $c = 'x'; }
+                elseif (! $isWork) { $c = 'l'; $s['libur']++; }
+                else { $c = 'n'; $s['kosong']++; }
+                if ($inPeriod && $isWork && $t->lte(today())) $s['kerja']++;
+                $days[] = ['d' => $t->day, 'c' => $c, 'l' => $t->translatedFormat('D, d M').' · '.($a?->statusLabel() ?? match ($c) { 'l' => 'Libur', 'n' => 'Belum tercatat', default => '-' })];
+            }
+            $s['persen'] = $s['kerja'] ? min(100, (int) round($s['masuk'] / $s['kerja'] * 100)) : null;
+            return ['u' => $u, 's' => $s, 'days' => $days];
+        });
+        return [$ref, $rows];
+    }
+
+    public function rekap(Request $r)
+    {
+        [$ref, $rows] = $this->rekapData($r);
+        return view('panel.absensi_rekap', ['ref' => $ref, 'rows' => $rows]);
+    }
+
+    public function rekapCsv(Request $r)
+    {
+        [$ref, $rows] = $this->rekapData($r);
+        return response()->streamDownload(function () use ($rows) {
+            $o = fopen('php://output', 'w');
+            fwrite($o, "\xEF\xBB\xBF");
+            fputcsv($o, ['Nama', 'Hari kerja', 'Masuk', 'Terlambat', 'Izin', 'Sakit', 'Alpa', 'Libur', 'Belum tercatat', 'Kehadiran (%)']);
+            foreach ($rows as $x) { $s = $x['s'];
+                fputcsv($o, [$x['u']->name, $s['kerja'], $s['masuk'], $s['terlambat'], $s['izin'], $s['sakit'], $s['alpa'], $s['libur'], $s['kosong'], $s['persen']]); }
+            fclose($o);
+        }, 'rekap-absensi-'.$ref->format('Y-m').'.csv', ['Content-Type' => 'text/csv']);
+    }
+
     public function csv(Request $r)
     {
         [$date, $rows] = $this->rows($r);

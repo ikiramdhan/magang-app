@@ -270,3 +270,12 @@ html.app input,html.app textarea,html.app select{-webkit-user-select:text;user-s
 .lb-p{left:12px;top:50%;margin-top:-23px}.lb-n{right:12px;top:50%;margin-top:-23px}.lb.one .lb-p,.lb.one .lb-n{display:none}
 .lb-c{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font-size:14px;font-weight:600}
 @media(max-width:860px){.lb-p,.lb-n{top:auto;bottom:calc(8px + env(safe-area-inset-bottom));margin:0;width:40px;height:40px}.lb-p{left:16px}.lb-n{right:16px}}
+
+/* rekap kehadiran */
+.rkp{gap:14px}.rkn{gap:10px}.rkn>div{background:var(--primary-tint);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:2px}.rkn b{font-size:24px;line-height:1.1}
+.cal{display:flex;flex-wrap:wrap;gap:6px}
+.cd{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;font-size:12px;font-weight:700;font-style:normal;background:var(--neutral-bg);color:var(--neutral)}
+.row>.cd,span>.cd{width:14px;height:14px;border-radius:5px}
+.cd.h{background:var(--ok-bg);color:var(--ok)}.cd.t{background:var(--warn-bg);color:var(--warn)}.cd.z{background:var(--info-bg);color:var(--info)}.cd.s{background:#E6DDFB;color:#4A2C9B}.cd.a{background:var(--bad-bg);color:var(--bad)}
+.cd.l{background:#E3E7EE;color:#64708A}.cd.n{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}.cd.x{background:transparent;color:#94A0B8;box-shadow:inset 0 0 0 1px var(--line-soft)}
+@media(max-width:700px){.rkn{grid-template-columns:repeat(2,1fr)}.cd{width:34px;height:34px}}
