@@ -17,7 +17,7 @@ class Task extends Model
     ];
 
     protected $fillable = ['title', 'description', 'assigned_to', 'created_by', 'source', 'priority', 'status', 'task_date', 'due_date',
-        'intern_note', 'review_comment', 'reviewed_by', 'submitted_at', 'reviewed_at'];
+        'intern_note', 'review_comment', 'reviewed_by', 'submitted_at', 'reviewed_at', 'revisions'];
 
     protected function casts(): array
     {

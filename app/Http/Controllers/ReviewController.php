@@ -26,6 +26,7 @@ class ReviewController extends Controller
         $task->update([
             'status' => $d['decision'] === 'terima' ? 'selesai' : 'revisi',
             'review_comment' => $d['review_comment'] ?? null, 'reviewed_by' => $me->id, 'reviewed_at' => now(),
+            'revisions' => $d['decision'] === 'revisi' ? $task->revisions + 1 : $task->revisions,
         ]);
         $acc = $d['decision'] === 'terima';
         \App\Support\Notify::to($task->assignee,

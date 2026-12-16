@@ -109,6 +109,12 @@ class AbsensiController extends Controller
         return back()->with('ok', $n ? "$n hari belum tercatat ditandai hadir untuk {$u->name}." : 'Tidak ada hari kosong.');
     }
 
+    public function nilai()
+    {
+        $rows = auth()->user()->visibleInterns()->get()->map(fn ($u) => ['u' => $u, 'n' => \App\Support\Nilai::hitung($u)]);
+        return view('panel.nilai', ['rows' => $rows]);
+    }
+
     public function rekapCsv(Request $r)
     {
         [$ref, $rows] = $this->rekapData($r);
