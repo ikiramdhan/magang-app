@@ -293,3 +293,14 @@ button.cd.ed{border:0;cursor:pointer;font-family:inherit;padding:0;transition:tr
 .cdown .grow{min-width:0;display:flex;flex-direction:column;gap:2px}.cdown .bar{margin-top:6px}
 .cdown.selesai>div:first-child{background:var(--neutral-bg);color:var(--neutral)}.cdown.belum>div:first-child{background:linear-gradient(120deg,#B45309,#F59E0B)}
 .nin{width:86px!important;text-align:center;font-weight:800;font-size:18px;padding:8px!important}.nval{font-size:18px;min-width:86px;text-align:center}
+/* daftar tugas */
+.tgrid{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}
+.tlist{gap:0;padding:8px 22px}
+.tk{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-bottom:1px solid var(--line-soft)}.tk:last-of-type{border-bottom:0}
+.tk-top{display:flex;align-items:flex-start;gap:12px}.tk-t{display:block;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.tk-who{display:flex;flex-wrap:wrap;gap:8px}
+.who{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border-radius:var(--r-pill);background:var(--primary-tint);font-size:14px;font-weight:600}
+.who .av{width:28px;height:28px;font-size:11px}.who .pill{font-size:12px;padding:3px 10px}.who form{display:flex}
+.xdel{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;width:24px;height:24px;border-radius:50%;cursor:pointer;font-family:inherit}.xdel:hover{background:var(--bad-bg);color:var(--bad)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 6px;border-top:1px solid var(--line-soft)}.pager .off{opacity:.4;pointer-events:none}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}.tlist{padding:4px 16px}.who-n{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
