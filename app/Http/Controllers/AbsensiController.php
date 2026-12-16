@@ -115,6 +115,14 @@ class AbsensiController extends Controller
         return view('panel.nilai', ['rows' => $rows]);
     }
 
+    public function nilaiSimpan(Request $r, \App\Models\User $user)
+    {
+        abort_unless(auth()->user()->visibleInterns()->where('users.id', $user->id)->exists(), 403);
+        $d = $r->validate(['nilai_keterampilan' => 'nullable|integer|between:1,100', 'nilai_keahlian' => 'nullable|integer|between:1,100']);
+        $user->forceFill(['nilai_keterampilan' => $d['nilai_keterampilan'] ?? null, 'nilai_keahlian' => $d['nilai_keahlian'] ?? null])->save();
+        return back()->with('ok', 'Nilai '.$user->name.' disimpan.');
+    }
+
     public function rekapCsv(Request $r)
     {
         [$ref, $rows] = $this->rekapData($r);

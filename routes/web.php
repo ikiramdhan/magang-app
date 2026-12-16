@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/absensi/ubah', [AbsensiController::class, 'ubah']);
         Route::post('/absensi/isi-kosong', [AbsensiController::class, 'isiKosong']);
         Route::get('/nilai', [AbsensiController::class, 'nilai']);
+        Route::post('/nilai/{user}', [AbsensiController::class, 'nilaiSimpan'])->whereNumber('user');
         Route::get('/absensi/rekap.csv', [AbsensiController::class, 'rekapCsv']);
         Route::get('/absensi/riwayat', [AbsensiController::class, 'riwayatForm']);
         Route::post('/absensi/riwayat', [AbsensiController::class, 'riwayatSave']);
