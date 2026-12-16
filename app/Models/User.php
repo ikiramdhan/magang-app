@@ -74,6 +74,13 @@ class User extends Authenticatable
         if (! $this->start_date || ! $this->end_date) return null;
         $total = $this->start_date->diffInDays($this->end_date) + 1;
         $day = max(0, min($total, $this->start_date->diffInDays(today(), false) + 1));
-        return ['day' => $day, 'total' => $total, 'left' => max(0, $total - $day)];
+        $work = \App\Support\Config::workDays() ?: [1, 2, 3, 4, 5];
+        $kerja = 0;
+        for ($t = max(today()->addDay(), $this->start_date->copy()); $t->lte($this->end_date); $t->addDay()) {
+            if (in_array($t->dayOfWeekIso, $work)) $kerja++;
+        }
+        $state = today()->lt($this->start_date) ? 'belum' : (today()->gt($this->end_date) ? 'selesai' : 'jalan');
+        return ['day' => $day, 'total' => $total, 'left' => max(0, $total - $day), 'kerja' => $kerja, 'state' => $state,
+            'mulai' => (int) today()->diffInDays($this->start_date, false)];
     }
 }
