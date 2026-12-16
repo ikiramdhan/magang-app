@@ -47,7 +47,7 @@ class AbsensiController extends Controller
                 elseif (! $isWork) { $c = 'l'; $s['libur']++; }
                 else { $c = 'n'; $s['kosong']++; }
                 if ($inPeriod && $isWork && $t->lte(today())) $s['kerja']++;
-                $days[] = ['d' => $t->day, 'c' => $c, 'l' => $t->translatedFormat('D, d M').' · '.($a?->statusLabel() ?? match ($c) { 'l' => 'Libur', 'n' => 'Belum tercatat', default => '-' })];
+                $days[] = ['d' => $t->day, 'c' => $c, 'date' => $k, 'st' => $a?->status ?? '', 'in' => $a?->check_in_at?->format('H:i') ?? '', 'out' => $a?->check_out_at?->format('H:i') ?? '', 'edit' => $inPeriod && $t->lte(today()), 'l' => $t->translatedFormat('D, d M').' · '.($a?->statusLabel() ?? match ($c) { 'l' => 'Libur', 'n' => 'Belum tercatat', default => '-' })];
             }
             $s['persen'] = $s['kerja'] ? min(100, (int) round($s['masuk'] / $s['kerja'] * 100)) : null;
             return ['u' => $u, 's' => $s, 'days' => $days];
@@ -59,6 +59,54 @@ class AbsensiController extends Controller
     {
         [$ref, $rows] = $this->rekapData($r);
         return view('panel.absensi_rekap', ['ref' => $ref, 'rows' => $rows]);
+    }
+
+    public function ubah(Request $r)
+    {
+        $d = $r->validate([
+            'user_id' => 'required|integer', 'date' => 'required|date|before_or_equal:today',
+            'status' => 'required|in:hadir,terlambat,izin,sakit,alpa,kosong',
+            'jam_masuk' => 'nullable|date_format:H:i', 'jam_pulang' => 'nullable|date_format:H:i',
+        ]);
+        abort_unless(auth()->user()->visibleInterns()->where('users.id', $d['user_id'])->exists(), 403);
+        $day = \Carbon\Carbon::parse($d['date'])->startOfDay();
+        $q = Attendance::where('user_id', $d['user_id'])->whereDate('date', $day);
+        if ($d['status'] === 'kosong') {
+            $q->delete();
+            return back()->with('ok', $day->translatedFormat('d M').' dikembalikan ke belum tercatat.');
+        }
+        $masuk = in_array($d['status'], ['hadir', 'terlambat']);
+        $in = $masuk ? ($d['jam_masuk'] ?: (Config::get('work_start') ?: '08:00')) : null;
+        $data = [
+            'status' => $d['status'],
+            'check_in_at' => $in ? $day->copy()->setTimeFromTimeString($in) : null,
+            'check_out_at' => ($masuk && ! empty($d['jam_pulang'])) ? $day->copy()->setTimeFromTimeString($d['jam_pulang']) : null,
+            'note' => 'Diubah manual oleh '.auth()->user()->name,
+        ];
+        $a = $q->first();
+        $a ? $a->update($data) : Attendance::create($data + ['user_id' => $d['user_id'], 'date' => $day->toDateString()]);
+        return back()->with('ok', 'Absensi '.$day->translatedFormat('d M').' disimpan.');
+    }
+
+    public function isiKosong(Request $r)
+    {
+        $d = $r->validate(['user_id' => 'required|integer', 'bulan' => 'required|date_format:Y-m']);
+        $u = auth()->user()->visibleInterns()->where('users.id', $d['user_id'])->firstOrFail();
+        $from = \Carbon\Carbon::parse($d['bulan'].'-01')->startOfMonth();
+        $to = $from->copy()->endOfMonth();
+        if ($to->gt(today())) $to = today();
+        $work = Config::workDays() ?: [1, 2, 3, 4, 5];
+        $in = Config::get('work_start') ?: '08:00';
+        $n = 0;
+        for ($t = $from->copy(); $t->lte($to); $t->addDay()) {
+            if (! in_array($t->dayOfWeekIso, $work)) continue;
+            if (($u->start_date && $t->lt($u->start_date)) || ($u->end_date && $t->gt($u->end_date))) continue;
+            if (Attendance::where('user_id', $u->id)->whereDate('date', $t)->exists()) continue;
+            Attendance::create(['user_id' => $u->id, 'date' => $t->toDateString(), 'status' => 'hadir',
+                'check_in_at' => $t->copy()->setTimeFromTimeString($in), 'note' => 'Diisi manual oleh '.auth()->user()->name]);
+            $n++;
+        }
+        return back()->with('ok', $n ? "$n hari belum tercatat ditandai hadir untuk {$u->name}." : 'Tidak ada hari kosong.');
     }
 
     public function rekapCsv(Request $r)
