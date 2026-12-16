@@ -36,4 +36,49 @@ class AbsensiController extends Controller
             fclose($o);
         }, 'absensi-'.$date->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
     }
+
+    public function riwayatForm(Request $r)
+    {
+        $interns = auth()->user()->visibleInterns()->get();
+        return view('panel.absensi_riwayat', ['interns' => $interns, 'cfg' => Config::all()]);
+    }
+
+    public function riwayatSave(Request $r)
+    {
+        $d = $r->validate([
+            'interns' => 'required|array|min:1', 'interns.*' => 'integer',
+            'mulai' => 'required|date', 'selesai' => 'required|date|after_or_equal:mulai',
+            'jam_masuk' => 'required|date_format:H:i', 'jam_pulang' => 'nullable|date_format:H:i',
+            'libur' => 'nullable|string|max:2000',
+        ], ['interns.required' => 'Pilih minimal satu anak magang.', 'selesai.after_or_equal' => 'Tanggal selesai harus sesudah tanggal mulai.']);
+
+        $allowed = auth()->user()->visibleInterns()->pluck('id')->all();
+        $ids = array_values(array_intersect($d['interns'], $allowed));
+        abort_if(! $ids, 403);
+
+        $start = \Carbon\Carbon::parse($d['mulai'])->startOfDay();
+        $end = \Carbon\Carbon::parse($d['selesai'])->startOfDay();
+        if ($end->gt(today())) $end = today();
+        $libur = collect(preg_split('/[\s,;]+/', (string) ($d['libur'] ?? ''), -1, PREG_SPLIT_NO_EMPTY))
+            ->map(fn ($x) => rescue(fn () => \Carbon\Carbon::parse($x)->toDateString(), null, false))->filter()->all();
+        $work = Config::workDays() ?: [1, 2, 3, 4, 5];
+        $late = Config::get('late_after');
+        $status = ($late && $d['jam_masuk'] > $late) ? 'terlambat' : 'hadir';
+
+        $baru = 0; $ada = 0;
+        foreach ($ids as $id) {
+            for ($t = $start->copy(); $t->lte($end); $t->addDay()) {
+                if (! in_array($t->dayOfWeekIso, $work) || in_array($t->toDateString(), $libur)) continue;
+                if (Attendance::where('user_id', $id)->whereDate('date', $t)->exists()) { $ada++; continue; }
+                Attendance::create([
+                    'user_id' => $id, 'date' => $t->toDateString(), 'status' => $status,
+                    'check_in_at' => $t->copy()->setTimeFromTimeString($d['jam_masuk']),
+                    'check_out_at' => ! empty($d['jam_pulang']) ? $t->copy()->setTimeFromTimeString($d['jam_pulang']) : null,
+                    'note' => 'Diisi manual oleh '.auth()->user()->name,
+                ]);
+                $baru++;
+            }
+        }
+        return redirect('/panel/absensi')->with('ok', "$baru hari absensi ditambahkan".($ada ? ", $ada hari dilewati karena sudah ada." : '.'));
+    }
 }

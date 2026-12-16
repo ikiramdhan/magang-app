@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tugas/{task}', [TaskController::class, 'destroy']);
         Route::get('/absensi', [AbsensiController::class, 'index']);
         Route::get('/absensi.csv', [AbsensiController::class, 'csv']);
+        Route::get('/absensi/riwayat', [AbsensiController::class, 'riwayatForm']);
+        Route::post('/absensi/riwayat', [AbsensiController::class, 'riwayatSave']);
         Route::get('/magang', [InternController::class, 'index']);
         Route::get('/magang/{user}', [InternController::class, 'show'])->whereNumber('user');
         Route::get('/review', [ReviewController::class, 'index']);
