@@ -13,7 +13,7 @@
  <div class="grid g4 rkn">
   <div><b>{{ $s['masuk'] }}</b><span class="muted sm">Masuk</span></div><div><b>{{ $s['izin'] + $s['sakit'] }}</b><span class="muted sm">Izin{{ $s['sakit'] ? ' ('.$s['sakit'].' sakit)' : '' }}</span></div>
   <div><b>{{ $s['libur'] }}</b><span class="muted sm">Libur</span></div><div><b>{{ $s['alpa'] + $s['kosong'] }}</b><span class="muted sm">Alpa / belum tercatat</span></div></div>
- <div class="cal">@foreach($x['days'] as $d)@if($d['edit'])<button type="button" class="cd {{ $d['c'] }} ed" title="{{ $d['l'] }}" data-u="{{ $x['u']->id }}" data-n="{{ $x['u']->name }}" data-date="{{ $d['date'] }}" data-l="{{ $d['l'] }}" data-st="{{ $d['st'] }}" data-in="{{ $d['in'] }}" data-out="{{ $d['out'] }}">{{ $d['d'] }}</button>@else<i class="cd {{ $d['c'] }}" title="{{ $d['l'] }}">{{ $d['d'] }}</i>@endif@endforeach</div>
+ <div class="cal">@foreach($x['days'] as $d)@if($d['edit'])<button type="button" class="cd {{ $d['c'] }} ed" title="{{ $d['l'] }}" data-u="{{ $x['u']->id }}" data-n="{{ $x['u']->name }}" data-date="{{ $d['date'] }}" data-l="{{ $d['l'] }}" data-st="{{ $d['st'] }}" data-in="{{ $d['in'] }}" data-out="{{ $d['out'] }}">{{ $d['d'] }}</button>@else<i class="cd {{ $d['c'] }}" title="{{ $d['l'] }}">{{ $d['d'] }}</i>@endif @endforeach</div>
  <div class="muted sm">Sentuh tanggal untuk mengubah.</div>
  @if($s['terlambat'])<div class="muted sm">{{ $s['terlambat'] }} dari {{ $s['masuk'] }} hari masuk terlambat.</div>@endif</div>
 @empty<div class="card muted">Belum ada anak magang.</div>@endforelse
